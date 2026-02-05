@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gbanso Barbering Salon</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <h1><span class="brand-white">GBANSO BARB</span><span class="brand-blue">ERING SALON</span></h1>
+    <nav>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- About Section -->
+  <section id="about">
+    <h2><span class="heading-black">ABOUT</span><span class="heading-blue"> US</span></h2>
+    <p>Welcome to Gbanso Barbering Salon! We provide professional barbering services with style, precision, and care. Your best look is our success.</p>
+    <p>Our team of skilled barbers is dedicated to delivering top-notch haircuts, beard trims, and grooming services. We use high-quality products to ensure you leave our salon looking and feeling your best.</p>
+    <p>Whether you need a classic haircut, a modern style, or a clean shave, we’ve got you covered. Visit us today and experience the art of barbering at its finest!</p>
+    <img src="images/creator.jpg" alt="Creator of the salon" class="about-image">
+  </section>
+
+  <!-- Services Section -->
+  <section id="services">
+    <h2><span class="heading-black">OUR</span><span class="heading-blue"> SERVICES</span></h2>
+    <ul>
+      <li>Classic Haircuts</li>
+      <li>Beard Trimming & Styling</li>
+      <li>Shaves</li>
+      <li>Kids’ Haircuts</li>
+      <li>Hair Dyeing</li>
+    </ul>
+  </section>
+
+  <!-- Gallery Section -->
+  <section id="gallery">
+    <h2><span class="heading-black">GAL</span><span class="heading-blue">LERY</span></h2>
+    <p>Check out these amazing cutz!</p>
+    
+    <p class="gallery-caption">Cutz for the kids!</p>
+    <div class="gallery">
+      <img src="images/kid.webp" alt="Haircut style 1">
+      <img src="images/kid-2.webp" alt="Haircut style 2">
+      <img src="images/kid-3.webp" alt="Haircut style 3">
+    </div>
+    
+    <p class="gallery-caption">Cutz for the men!</p>
+    <div class="gallery">
+      <img src="images/men.webp" alt="Haircut style 4">
+      <img src="images/five.jpg" alt="Haircut style 5">
+      <img src="images/men1.webp" alt="Haircut style 6">
+      <img src="images/men3.webp" alt="Haircut style 7">
+    </div>
+    
+    <p class="gallery-caption">Cutz for the oldies!</p>
+    <div class="gallery">
+      <img src="images/oldie-11.jpg" alt="Haircut style 8">
+      <img src="images/oldie.webp" alt="Haircut style 9">
+      <img src="images/oldie-2.webp" alt="Haircut style 10">
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact">
+    <h2><span class="heading-black">REACH TO</span><span class="heading-blue"> US</span></h2>
+    <p>📍 Location: Busunu, Savannah Region, Ghana</p>
+    <p>📞 Phone: <span class="phone" id="phoneLink" tabindex="0">+233 55 310 9124</span></p>
+    <p>✉️ Email: <a href="mailto:mahamaishau@gmail.com" id="emailLink">mahamaishau@gmail.com</a></p>
+    <div id="phoneMenu" class="phone-menu" aria-hidden="true" role="dialog" aria-label="Phone actions">
+      <a href="tel:+233553109124" class="phone-menu-btn" id="callPhone">Call</a>
+      <button class="phone-menu-btn" id="copyPhone">Copy</button>
+    </div>
+    <p>⏰ Working Hours:</p>
+    <p>Mondays - Saturdays: 9:00 AM - 10:00 PM</p>
+    <p>Sundays: 12:00 PM - 9:00 PM</p>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2026 GBANSO BARBERING SALON. All rights reserved.</p>
+    <p id="dateTime"></p>
+  </footer>
+
+  <!-- Image Modal -->
+  <div id="imageModal" class="modal">
+    <span class="close">&times;</span>
+    <img class="modal-content" id="modalImage" alt="Enlarged gallery image">
+  </div>
+
+  <script>
+    // Date and Time
+    function updateDateTime() {
+      const now = new Date();
+      const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit' };
+      const dateTimeString = now.toLocaleDateString('en-US', options);
+      document.getElementById('dateTime').textContent = dateTimeString;
+    }
+    
+    updateDateTime();
+    setInterval(updateDateTime, 1000);
+
+    // Gallery Modal
+    const modal = document.getElementById('imageModal');
+    const modalImg = document.getElementById('modalImage');
+    const closeBtn = document.querySelector('.close');
+    const galleryImages = document.querySelectorAll('.gallery img');
+
+    galleryImages.forEach(img => {
+      img.addEventListener('click', function() {
+        modal.style.display = 'block';
+        modalImg.src = this.src;
+      });
+    });
+
+    closeBtn.addEventListener('click', function() {
+      modal.style.display = 'none';
+    });
+
+    modal.addEventListener('click', function(event) {
+      if (event.target === modal) {
+        modal.style.display = 'none';
+      }
+    });
+
+    // Phone actions: call or copy
+    const phoneLink = document.getElementById('phoneLink');
+    const phoneMenu = document.getElementById('phoneMenu');
+    const copyBtn = document.getElementById('copyPhone');
+    const callBtn = document.getElementById('callPhone');
+
+    function showPhoneMenu(x, y) {
+      phoneMenu.style.display = 'block';
+      phoneMenu.style.left = (x + window.scrollX) + 'px';
+      phoneMenu.style.top = (y + window.scrollY) + 'px';
+      phoneMenu.setAttribute('aria-hidden', 'false');
+    }
+
+    function hidePhoneMenu() {
+      phoneMenu.style.display = 'none';
+      phoneMenu.setAttribute('aria-hidden', 'true');
+    }
+
+    phoneLink.addEventListener('click', function(e) {
+      e.preventDefault();
+      const rect = phoneLink.getBoundingClientRect();
+      showPhoneMenu(rect.left, rect.bottom + 8);
+    });
+
+    phoneLink.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        const rect = phoneLink.getBoundingClientRect();
+        showPhoneMenu(rect.left, rect.bottom + 8);
+      }
+    });
+
+    copyBtn.addEventListener('click', function() {
+      const number = phoneLink.textContent.trim();
+      navigator.clipboard.writeText(number).then(() => {
+        copyBtn.textContent = 'Copied!';
+        setTimeout(() => copyBtn.textContent = 'Copy', 1500);
+        hidePhoneMenu();
+      }).catch(() => {
+        alert('Could not copy. Please copy manually: ' + number);
+      });
+    });
+
+    document.addEventListener('click', function(e) {
+      if (!phoneMenu.contains(e.target) && e.target !== phoneLink) {
+        hidePhoneMenu();
+      }
+    });
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') hidePhoneMenu();
+    });
+
+    // Email link: try Gmail app, fallback to mailto
+    const emailLink = document.getElementById('emailLink');
+    if (emailLink) {
+      emailLink.addEventListener('click', function(e) {
+        e.preventDefault();
+        const emailAddress = this.textContent.trim();
+        const mailto = 'mailto:' + encodeURIComponent(emailAddress);
+        const gmailUri = 'googlegmail://co?to=' + encodeURIComponent(emailAddress);
+
+        // Try to open Gmail app via custom URI, fallback to mailto after timeout
+        let opened = false;
+        const start = Date.now();
+
+        // Attempt to open Gmail app
+        window.location = gmailUri;
+
+        const fallbackTimeout = setTimeout(function() {
+          if (!opened && (Date.now() - start) < 1500) {
+            window.location = mailto;
+          }
+        }, 900);
+
+        function visibilityHandler() {
+          opened = true;
+          clearTimeout(fallbackTimeout);
+          document.removeEventListener('visibilitychange', visibilityHandler);
+        }
+
+        document.addEventListener('visibilitychange', visibilityHandler);
+      });
+    }
+  </script>
+</body>
+</html>

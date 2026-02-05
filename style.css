@@ -1,0 +1,173 @@
+body {
+  font-family: 'Times New Roman', Times, serif, sans-serif;
+  margin: 0;
+  background-color: #eef1ee;
+  color: #000000;
+}
+
+header {
+  background-color: #19181a;
+  color: #9e8e8e;
+  padding: 20px;
+  text-align: center;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 28px;
+}
+
+.brand-white {
+  color: #ffffff;
+}
+
+.brand-blue {
+  color: #1e90ff;
+}
+
+nav ul {
+  list-style: square;
+  padding: 0;
+}
+
+nav ul li {
+  display: inline;
+  margin: 0 15px;
+}
+
+nav ul li a {
+  color: #fffefe;
+  text-decoration: none;
+}
+
+section {
+  padding: 40px;
+  text-align: center;
+}
+
+#services {
+  text-align: left;
+}
+
+#services h2 {
+  text-align: center;
+}
+
+h2 {
+  color: #000000;
+}
+
+.heading-black {
+  color: #000000;
+}
+
+.heading-blue {
+  color: #1e90ff;
+  margin-left: 6px;
+}
+
+.gallery {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.gallery img {
+  width: 200px;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 2px solid #ccc;
+  transition: transform 0.3s ease;
+}
+
+.gallery img:hover {
+  transform: scale(1.05);
+  cursor: pointer;
+}
+
+/* Modal Styles */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.8);
+}
+
+.modal-content {
+  margin: auto;
+  display: block;
+  width: 90%;
+  max-width: 90vh;
+  height: 90vh;
+  object-fit: contain;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.close {
+  position: absolute;
+  top: 30px;
+  right: 45px;
+  color: #f1f1f1;
+  font-size: 40px;
+  font-weight: bold;
+  cursor: pointer;
+  z-index: 1001;
+}
+
+.close:hover,
+.close:focus {
+  color: #bbb;
+}
+
+/* Phone menu */
+.phone {
+  cursor: pointer;
+  color: #0b5394;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.phone-menu {
+  display: none;
+  position: absolute;
+  z-index: 1200;
+  background: #ffffff;
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  padding: 6px;
+  min-width: 120px;
+}
+
+.phone-menu .phone-menu-btn {
+  display: block;
+  width: 100%;
+  padding: 8px 10px;
+  border: none;
+  text-align: left;
+  background: transparent;
+  text-decoration: none;
+  color: #000;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.phone-menu .phone-menu-btn:hover {
+  background: #f0f0f0;
+}
+
+footer {
+  background-color: #222;
+  color: #fff;
+  text-align: center;
+  padding: 15px;
+}
